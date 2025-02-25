@@ -1,0 +1,36 @@
+# Ignore Python environment
+venv/
+__pycache__/
+*.pyc
+
+# Ignore Node modules
+node_modules/
+*.log
+
+# Ignore environment variables
+.env
+
+# Ignore database and migrations
+*.sqlite3
+/db.sqlite3
+/hospital_backend/migrations/
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore compiled code
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore cache
+hospital_backend/__pycache__/
+hospital-frontend/.next/
+hospital-frontend/.cache/
+
+# Ignore editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
