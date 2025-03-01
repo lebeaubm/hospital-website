@@ -54,12 +54,16 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',  # This line must be above CommonMiddleware
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Allow all origins during development (you can tighten this later)
+CORS_ALLOW_ALL_ORIGINS = True
 
 ROOT_URLCONF = 'hospital_backend.urls'
 
@@ -159,3 +163,14 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ),
 }
+
+
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(hours=1),   # Increase access token lifetime to 1 hour
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),    # Refresh tokens valid for 7 days
+}
+
+AUTH_USER_MODEL = 'hospital.User'

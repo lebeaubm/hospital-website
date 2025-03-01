@@ -1,0 +1,11 @@
+from django.urls import path, include
+from .views import DoctorListView, PatientListView, AppointmentCreateView, home, AppointmentListCreateView
+
+urlpatterns = [
+   path('', home, name='home'),  # Homepage route
+    path('doctors/', DoctorListView.as_view(), name='doctor-list'),
+    path('patients/', PatientListView.as_view(), name='patient-list'),
+    # path('appointments/', AppointmentCreateView.as_view(), name='create-appointment'),
+    path('appointments/', AppointmentListCreateView.as_view(), name='appointment-list-create'),
+    path('auth/', include('hospital.auth_urls')),  # Add this line
+]
