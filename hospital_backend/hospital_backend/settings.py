@@ -28,6 +28,9 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
+AUTH_USER_MODEL = 'hospital.CustomUser'
+
+
 
 # Application definition
 
@@ -50,6 +53,8 @@ INSTALLED_APPS = [
 
 
 ]
+
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

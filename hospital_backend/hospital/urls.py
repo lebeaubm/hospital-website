@@ -1,5 +1,5 @@
 from django.urls import path, include
-from .views import DoctorListView, PatientListView, AppointmentCreateView, home, AppointmentListCreateView
+from .views import DoctorListView, PatientListView, AppointmentCreateView, home, AppointmentListCreateView, RegisterView, LoginView
 
 urlpatterns = [
    path('', home, name='home'),  # Homepage route
@@ -7,5 +7,8 @@ urlpatterns = [
     path('patients/', PatientListView.as_view(), name='patient-list'),
     # path('appointments/', AppointmentCreateView.as_view(), name='create-appointment'),
     path('appointments/', AppointmentListCreateView.as_view(), name='appointment-list-create'),
-    path('auth/', include('hospital.auth_urls')),  # Add this line
+    path('auth/', include('hospital.auth_urls')),  
+    path('auth/register/', RegisterView.as_view(), name='register'),
+    path('auth/login/', LoginView.as_view(), name='login'),
+
 ]

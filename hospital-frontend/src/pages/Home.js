@@ -6,7 +6,7 @@ const Home = () => {
   return (
     <>
       {/* Navbar */}
-      <Navbar bg="primary" variant="dark" expand="lg">
+      {/* <Navbar bg="primary" variant="dark" expand="lg">
         <Container>
           <Navbar.Brand href="/">City Hospital</Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
@@ -18,7 +18,7 @@ const Home = () => {
             </Nav>
           </Navbar.Collapse>
         </Container>
-      </Navbar>
+      </Navbar> */}
 
       {/* Hero Section */}
       <Container fluid className="text-center bg-light py-5">
