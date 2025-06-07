@@ -54,16 +54,3 @@ class Appointment(models.Model):
 
     def __str__(self):
         return f"Appointment with {self.doctor.user.get_full_name()} on {self.date} at {self.time}"
-
-
-class CustomUser(AbstractUser):
-    is_patient = models.BooleanField(default=False)
-    is_doctor = models.BooleanField(default=False)
-
-
-# hospital/admin.py
-from django.contrib import admin
-from .models import CustomUser
-from django.contrib.auth.admin import UserAdmin
-
-admin.site.register(CustomUser, UserAdmin)

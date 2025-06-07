@@ -8,6 +8,7 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(null);       // In-memory JWT token
   const [loading, setLoading] = useState(false);  // Optional: track loading state
   const [error, setError] = useState(null);       // Optional: track auth errors
+  const [authTokens, setAuthTokens] = useState(null);
 
   // Login function
   const login = async (credentials) => {

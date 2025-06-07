@@ -27,8 +27,8 @@ SECRET_KEY = 'django-insecure-c$d7a^0pv1%6w=&og6z_26&421amtcw96s6eh4g8h5m$ux_a26
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
-AUTH_USER_MODEL = 'hospital.CustomUser'
+AUTH_USER_MODEL = 'hospital.User'
+# AUTH_USER_MODEL = 'hospital.CustomUser'
 
 
 

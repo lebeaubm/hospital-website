@@ -31,3 +31,16 @@ class PatientAdmin(admin.ModelAdmin):
 @admin.register(Appointment)
 class AppointmentAdmin(admin.ModelAdmin):
     list_display = ['doctor', 'patient', 'date', 'time', 'status']
+
+
+
+from django.contrib import admin
+from .models import User  
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+
+class UserAdmin(BaseUserAdmin):
+    model = User
+    list_display = ['username', 'email', 'is_doctor', 'is_patient', 'is_staff']
+
+# Correct registration: model first, then admin class
+admin.site.register(User, UserAdmin)
